@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mariana Rodriguez ✨ Nuestro primer mes juntos</title>
+    
+    <!-- Tailwind CSS para diseño responsivo y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display, Great Vibes y Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Paleta de colores: crema, rosa empolvado, vino/borgoña y dorado -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                    },
+                    colors: {
+                        crema: '#FDF8F3',
+                        rosaEmpolvado: '#EED6D3',
+                        rosaSuave: '#E2B6B1',
+                        vino: '#7A2E3B',
+                        borgoña: '#561D28',
+                        dorado: '#C5A059',
+                        doradoClaro: '#E6D3A7',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo elegante y cálido */
+        body {
+            background: radial-gradient(circle at top, #FDF8F3 0%, #F4E4E1 52%, #EED6D3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #462A2F;
+        }
+
+        /* Corazones y destellos flotantes de fondo */
+        .floating-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-particle {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.85) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 0.45; }
+            85% { opacity: 0.45; }
+            100% {
+                transform: translateY(-112vh) scale(1.15) rotate(22deg);
+                opacity: 0;
+            }
+        }
+
+        /* Efecto cristal / papel fino de carta */
+        .glass-card {
+            background: rgba(255, 252, 249, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            box-shadow: 0 22px 55px rgba(86, 29, 40, 0.14), 0 6px 18px rgba(197, 160, 89, 0.12);
+        }
+
+        /* Animación de apertura y salida */
+        .fade-in-up {
+            animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(26px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .fade-out-cover {
+            animation: fadeOutCover 0.6s ease-in forwards;
+        }
+
+        @keyframes fadeOutCover {
+            to {
+                opacity: 0;
+                transform: scale(1.06);
+                pointer-events: none;
+            }
+        }
+
+        /* Latido suave para el sello de cera del sobre */
+        .pulse-seal {
+            animation: pulseSeal 2.6s ease-in-out infinite;
+        }
+
+        @keyframes pulseSeal {
+            0%, 100% { transform: scale(1); box-shadow: 0 6px 20px rgba(122, 46, 59, 0.35); }
+            50% { transform: scale(1.07); box-shadow: 0 10px 26px rgba(122, 46, 59, 0.5); }
+        }
+
+        /* Detalle geométrico sutil de solapa de sobre */
+        .envelope-flap {
+            clip-path: polygon(0 0, 100% 0, 50% 62%);
+            background: linear-gradient(180deg, rgba(238, 214, 211, 0.72) 0%, rgba(253, 248, 243, 0.25) 100%);
+        }
+
+        /* Transición rápida para el botón imposible de tocar */
+        #btn-no {
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), left 0.16s ease, top 0.16s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Canvas de lluvia de corazones */
+        #celebration-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-rosaEmpolvado selection:text-borgoña">
+
+    <!-- Corazones flotantes sutiles de fondo -->
+    <div class="floating-bg" id="floating-bg"></div>
+
+    <!-- Canvas para la celebración con lluvia de corazones -->
+    <canvas id="celebration-canvas"></canvas>
+
+    <!-- ===================================================================== -->
+    <!-- 1. PORTADA (SOBRE CERRADO)                                            -->
+    <!-- ===================================================================== -->
+    <main id="cover-screen" class="relative z-10 min-h-screen flex items-center justify-center p-5">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 max-w-md w-full text-center relative overflow-hidden">
+            <!-- Solapa superior decorativa del sobre -->
+            <div class="envelope-flap absolute top-0 left-0 w-full h-32 pointer-events-none border-b border-dorado/30"></div>
+            
+            <!-- Marco interior dorado -->
+            <div class="absolute inset-3 border border-doradoClaro/70 rounded-2xl pointer-events-none"></div>
+
+            <!-- Sello de lacre vino/borgoña -->
+            <div class="relative z-10 flex justify-center mt-8 mb-6">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-vino to-borgoña flex items-center justify-center border-2 border-doradoClaro pulse-seal">
+                    <svg class="w-7 h-7 text-doradoClaro" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <p class="relative z-10 text-xs uppercase tracking-[0.3em] text-dorado font-medium mb-2">
+                Para ti
+            </p>
+            
+            <h1 class="relative z-10 font-script text-5xl sm:text-6xl text-borgoña mb-7 leading-tight drop-shadow-sm">
+                Mariana Rodriguez
+            </h1>
+
+            <!-- Botón para abrir la invitación -->
+            <button id="open-btn" class="relative z-10 w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-vino to-borgoña text-crema font-medium text-sm tracking-wide shadow-lg shadow-vino/30 border border-dorado/40 hover:shadow-xl hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 cursor-pointer inline-flex items-center justify-center gap-2">
+                <span>Abrir invitación</span>
+                <svg class="w-4 h-4 text-doradoClaro" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+            </button>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 2. CONTENIDO DE LA CARTA AL ABRIRSE                                   -->
+    <!-- ===================================================================== -->
+    <section id="invitation-content" class="hidden relative z-10 min-h-screen py-10 px-4 sm:px-6 flex flex-col items-center justify-center">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 max-w-xl w-full relative overflow-hidden fade-in-up">
+            <!-- Borde superior dorado -->
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-doradoClaro via-dorado to-doradoClaro"></div>
+
+            <!-- Encabezado -->
+            <div class="text-center mb-7">
+                <span class="inline-block text-[11px] sm:text-xs uppercase tracking-[0.28em] text-dorado font-semibold mb-2">
+                    Nuestro primer mes juntos
+                </span>
+                <h2 class="font-script text-5xl sm:text-6xl text-borgoña leading-tight">
+                    Mariana Rodriguez
+                </h2>
+                <div class="flex items-center justify-center gap-3 mt-3">
+                    <span class="w-10 h-[1px] bg-dorado/60"></span>
+                    <span class="text-dorado text-xs">✦</span>
+                    <span class="w-10 h-[1px] bg-dorado/60"></span>
+                </div>
+            </div>
+
+            <!-- Mensaje principal -->
+            <div class="text-center space-y-3 text-[#4E3237] text-sm sm:text-base leading-relaxed font-light mb-8 px-1 sm:px-3">
+                <p class="font-serif italic text-vino text-base sm:text-lg">
+                    Muy buenas tardes señorita Mariana Rodriguez.
+                </p>
+                <p>
+                    Usted ha sido invitada a una cita romántica por su novio, el joven <strong class="font-semibold text-borgoña">Samuel Torrez</strong>.
+                </p>
+                <p>
+                    A continuación un poco de información que debe tomar en cuenta para su reserva.
+                </p>
+            </div>
+
+            <!-- Tarjeta de detalles de la cita -->
+            <div class="bg-crema/95 border border-doradoClaro rounded-2xl p-5 sm:p-6 shadow-sm">
+                <h3 class="font-serif text-lg sm:text-xl text-center text-borgoña mb-4 flex items-center justify-center gap-2">
+                    <span>Detalles de la reserva</span>
+                    <span class="text-dorado text-sm">✦</span>
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+                    <!-- Fecha -->
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-white/80 border border-rosaEmpolvado">
+                        <span class="text-lg leading-none mt-0.5">📅</span>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-wider text-dorado font-semibold">Fecha</p>
+                            <p class="font-medium text-borgoña">30 de diciembre</p>
+                        </div>
+                    </div>
+
+                    <!-- Hora -->
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-white/80 border border-rosaEmpolvado">
+                        <span class="text-lg leading-none mt-0.5">🕖</span>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-wider text-dorado font-semibold">Hora</p>
+                            <p class="font-medium text-borgoña">7:00 PM (pasaré por ti a esa hora)</p>
+                        </div>
+                    </div>
+
+                    <!-- Lugar -->
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-white/80 border border-rosaEmpolvado">
+                        <span class="text-lg leading-none mt-0.5">📍</span>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-wider text-dorado font-semibold">Lugar</p>
+                            <p class="font-medium text-borgoña">En algún lugar de Scz</p>
+                        </div>
+                    </div>
+
+                    <!-- Vestimenta / Detalle -->
+                    <div class="flex items-start gap-3 p-3 rounded-xl bg-white/80 border border-rosaEmpolvado">
+                        <span class="text-lg leading-none mt-0.5">✨</span>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-wider text-dorado font-semibold">Vestimenta / Detalle</p>
+                            <p class="font-medium text-borgoña">Llevar tus bellos ojos y hermosa sonrisa.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nota secreta muy pequeña, discreta y en itálica -->
+            <p class="text-[10px] sm:text-[11px] italic text-vino/45 text-center mt-2.5 mb-8 tracking-wide font-light select-none">
+                Y con ganas de una posible noche de locos de amor.
+            </p>
+
+            <!-- Sección de confirmación -->
+            <div id="rsvp-section" class="text-center pt-1">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 relative min-h-[64px]">
+                    <!-- Botón principal: Aceptar cita -->
+                    <button id="btn-yes" class="w-full sm:w-auto px-9 py-3.5 rounded-full bg-gradient-to-r from-vino to-borgoña text-crema font-medium text-sm tracking-wide shadow-lg shadow-vino/30 border border-dorado/40 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer z-10">
+                        Aceptar cita
+                    </button>
+
+                    <!-- Botón secundario: Rechazar cita (IMPOSIBLE de tocar) -->
+                    <button id="btn-no" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/90 border border-rosaSuave text-vino/80 font-normal text-sm cursor-pointer z-20">
+                        Rechazar cita
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mensaje de confirmación al aceptar -->
+            <div id="confirmed-section" class="hidden text-center pt-4 fade-in-up">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-rosaEmpolvado/60 flex items-center justify-center border border-dorado/50">
+                    <span class="text-3xl">💘</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl text-borgoña mb-2">
+                    ¡Reserva confirmada!
+                </h3>
+                <p class="text-sm text-[#4E3237] max-w-sm mx-auto mb-6 leading-relaxed">
+                    Tu reserva está confirmada para el <strong class="font-semibold text-vino">30 de diciembre a las 7:00 PM</strong>, señorita Mariana. Ya estoy contando los minutos para pasar por ti.
+                </p>
+
+                <!-- Botón Confirmar por WhatsApp -->
+                <a id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white font-medium text-sm shadow-lg shadow-[#25D366]/25 transition-all hover:scale-105 active:scale-95">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                    </svg>
+                    <span>Confirmar por WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: INTERACTIVIDAD, BOTÓN IMPOSIBLE Y LLUVIA DE CORAZONES     -->
+    <!-- ===================================================================== -->
+    <script>
+        // Configuración de WhatsApp solicitada
+        const WHATSAPP_NUMBER = "59177388437";
+        const WHATSAPP_MESSAGE = "Claro que acepto la invitación caballero...a las 7 lo espero 💘";
+
+        const coverScreen = document.getElementById('cover-screen');
+        const invitationContent = document.getElementById('invitation-content');
+        const openBtn = document.getElementById('open-btn');
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const rsvpSection = document.getElementById('rsvp-section');
+        const confirmedSection = document.getElementById('confirmed-section');
+        const whatsappLink = document.getElementById('whatsapp-link');
+
+        // Construir enlace de WhatsApp
+        whatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+
+        // 1. Generar corazones flotantes sutiles en el fondo
+        function createFloatingBackground() {
+            const container = document.getElementById('floating-bg');
+            const symbols = ['♡', '♥', '✦', '·'];
+            const colors = ['#D7A1A7', '#C5A059', '#E2B6B1', '#7A2E3B'];
+
+            for (let i = 0; i < 20; i++) {
+                const el = document.createElement('span');
+                el.classList.add('floating-particle');
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = `${Math.random() * 100}%`;
+                el.style.fontSize = `${Math.random() * 15 + 10}px`;
+                el.style.color = colors[Math.floor(Math.random() * colors.length)];
+                el.style.animationDuration = `${Math.random() * 10 + 11}s`;
+                el.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(el);
+            }
+        }
+        createFloatingBackground();
+
+        // 2. Abrir sobre al hacer clic
+        openBtn.addEventListener('click', () => {
+            coverScreen.classList.add('fade-out-cover');
+            setTimeout(() => {
+                coverScreen.classList.add('hidden');
+                invitationContent.classList.remove('hidden');
+            }, 520);
+        });
+
+        // 3. Botón "Rechazar cita" imposible de tocar en PC y celular
+        function escapeButton(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            // Mantenerlo siempre dentro de los bordes visibles de la pantalla
+            const rect = btnNo.getBoundingClientRect();
+            const padding = 20;
+            const maxX = Math.max(padding, window.innerWidth - rect.width - padding);
+            const maxY = Math.max(padding, window.innerHeight - rect.height - padding);
+
+            const randomX = Math.floor(Math.random() * (maxX - padding)) + padding;
+            const randomY = Math.floor(Math.random() * (maxY - padding)) + padding;
+
+            btnNo.style.position = 'fixed';
+            btnNo.style.width = 'auto';
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+            btnNo.style.zIndex = '50';
+        }
+
+        // Se mueve al pasar el mouse, al presionar o al intentar tocar en celular
+        btnNo.addEventListener('mouseenter', escapeButton);
+        btnNo.addEventListener('mouseover', escapeButton);
+        btnNo.addEventListener('touchstart', escapeButton, { passive: false });
+        btnNo.addEventListener('click', escapeButton);
+
+        // 4. Al hacer clic en "Aceptar cita"
+        btnYes.addEventListener('click', () => {
+            btnNo.style.display = 'none';
+            rsvpSection.classList.add('hidden');
+            confirmedSection.classList.remove('hidden');
+            launchHeartRain();
+        });
+
+        // Animación de lluvia de corazones en Canvas
+        function launchHeartRain() {
+            const canvas = document.getElementById('celebration-canvas');
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            const hearts = [];
+            const palette = ['#7A2E3B', '#561D28', '#C5A059', '#E2B6B1', '#E6D3A7', '#B85A6A'];
+
+            for (let i = 0; i < 110; i++) {
+                hearts.push({
+                    x: Math.random() * canvas.width,
+                    y: -30 - Math.random() * canvas.height * 0.6,
+                    size: Math.random() * 14 + 8,
+                    speedY: Math.random() * 3.2 + 2.2,
+                    speedX: (Math.random() - 0.5) * 2,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 3.5,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    opacity: 1
+                });
+            }
+
+            function drawHeart(x, y, size, color, rotation, opacity) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate((rotation * Math.PI) / 180);
+                ctx.globalAlpha = opacity;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                const topCurveHeight = size * 0.3;
+                ctx.moveTo(0, topCurveHeight);
+                ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+                ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.15, 0, size);
+                ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.15, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+                ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            let frames = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                frames++;
+
+                hearts.forEach((h) => {
+                    h.y += h.speedY;
+                    h.x += h.speedX + Math.sin(frames * 0.03 + h.size) * 0.5;
+                    h.rotation += h.rotationSpeed;
+
+                    if (h.y > canvas.height * 0.8) {
+                        h.opacity = Math.max(0, h.opacity - 0.015);
+                    }
+
+                    drawHeart(h.x, h.y, h.size, h.color, h.rotation, h.opacity);
+                });
+
+                if (frames < 260) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            animate();
+        }
+    </script>
+</body>
+</html>
